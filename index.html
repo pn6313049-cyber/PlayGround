@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aarav — A Little India Life</title>
+  <style>
+    :global(*) {}
+    :root {
+      --ink:#26332e; --cream:#f5efe1; --paper:#fffaf0; --green:#315b45;
+      --leaf:#5f805f; --orange:#df7447; --gold:#edae42; --sky:#91bdc3;
+      --line:rgba(38,51,46,.12);
+    }
+    *{box-sizing:border-box} html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+    button{font:inherit} body{background:#dbe1cf;overflow:hidden}
+    .game{height:100vh;height:100dvh;display:grid;grid-template-columns:64px minmax(0,1fr) 330px;background:var(--cream)}
+    .rail{background:#2e493d;color:#fff;display:flex;flex-direction:column;align-items:center;padding:18px 8px 12px;z-index:5}
+    .brand{width:42px;height:42px;border-radius:50%;background:#ef9a52;display:grid;place-items:center;font-family:Georgia,serif;font-weight:bold;font-size:19px;margin-bottom:28px;border:2px solid rgba(255,255,255,.5)}
+    .nav{display:flex;flex-direction:column;gap:8px;width:100%;align-items:center}
+    .nav button{width:46px;height:46px;border:0;border-radius:14px;background:transparent;color:#dce7d9;cursor:pointer;font-size:19px;position:relative}
+    .nav button.active{background:#fff3d6;color:#315b45}.nav button:hover{background:rgba(255,255,255,.09)}
+    .rail-bottom{margin-top:auto}.rail-bottom button{border:0;background:none;color:#fff;font-size:18px;width:44px;height:44px}
+    .main{position:relative;overflow:hidden;min-width:0;background:linear-gradient(#bad7d1 0 58%,#ebdfbd 58%)}
+    .topbar{height:82px;padding:18px 28px;display:flex;align-items:flex-start;justify-content:space-between;position:absolute;z-index:3;left:0;right:0}
+    .title small{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#537064;margin-bottom:3px}.title strong{font-family:Georgia,"Times New Roman",serif;font-size:26px;color:#264539}
+    .clock-card{background:rgba(255,250,240,.9);border:1px solid rgba(38,51,46,.08);box-shadow:0 8px 24px rgba(61,82,66,.08);border-radius:16px;padding:9px 13px;display:flex;gap:12px;align-items:center}
+    .weather{font-size:21px}.time{text-align:right}.time strong{display:block;font-size:16px}.time span{font-size:10px;color:#718078;text-transform:uppercase;letter-spacing:.08em}
+    .scene{height:100%;position:absolute;inset:0;overflow:hidden}
+    .sun{position:absolute;width:82px;height:82px;border-radius:50%;background:#f6c963;top:95px;right:13%;box-shadow:0 0 0 16px rgba(246,201,99,.12)}
+    .cloud{position:absolute;width:82px;height:18px;border-radius:30px;background:rgba(255,255,255,.55);top:118px;left:14%}.cloud:before,.cloud:after{content:"";position:absolute;border-radius:50%;background:inherit}.cloud:before{width:34px;height:34px;left:12px;bottom:3px}.cloud:after{width:44px;height:44px;right:8px;bottom:0}
+    .hills{position:absolute;left:-8%;right:-8%;height:230px;bottom:31%;overflow:hidden}.hill{position:absolute;border-radius:50% 50% 0 0}.hill.back{width:55%;height:190px;background:#9bb49a;left:-5%;bottom:-70px}.hill.mid{width:50%;height:180px;background:#789778;right:-7%;bottom:-65px}.hill.front{width:65%;height:180px;background:#638466;left:24%;bottom:-105px}
+    .house{position:absolute;width:390px;height:245px;left:50%;bottom:18%;transform:translateX(-50%)}
+    .house-shadow{position:absolute;bottom:-15px;left:-35px;right:-35px;height:28px;border-radius:50%;background:rgba(65,81,58,.16)}
+    .wall{position:absolute;left:24px;right:24px;bottom:0;height:155px;background:#dca86c;border:5px solid #6b5d43;box-shadow:inset 0 -10px rgba(137,92,53,.12)}
+    .roof{position:absolute;z-index:2;left:0;right:0;top:18px;height:92px;background:#b9573d;clip-path:polygon(50% 0,100% 80%,94% 100%,6% 100%,0 80%);border-bottom:5px solid #754631}.roof:after{content:"";position:absolute;inset:16px 16px 7px;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(96,55,43,.35) 35px 38px)}
+    .door{position:absolute;width:76px;height:112px;left:157px;bottom:0;background:#6c4938;border:7px solid #5b4234;border-bottom:0;border-radius:50px 50px 0 0}.door:before{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#dcb66a;right:11px;top:65px}
+    .window{position:absolute;width:66px;height:58px;bottom:44px;background:#87aeb1;border:7px solid #fff0cf;box-shadow:0 4px 0 #b68b59}.window.left{left:54px}.window.right{right:54px}.window:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px solid #fff0cf}.window:before{content:"";position:absolute;top:50%;left:0;right:0;border-top:3px solid #fff0cf}
+    .plant{position:absolute;width:50px;height:70px;bottom:0;left:-28px}.pot{position:absolute;bottom:0;left:8px;width:34px;height:28px;background:#b66b46;border-radius:3px 3px 12px 12px}.leaf2{position:absolute;width:16px;height:32px;border-radius:100% 0 100% 0;background:#557d57;bottom:23px;transform-origin:bottom}.leaf2.a{left:13px;transform:rotate(-35deg)}.leaf2.b{left:24px;transform:rotate(25deg)}
+    .character{position:absolute;z-index:4;width:76px;height:150px;left:calc(50% - 260px);bottom:15%;transition:left .55s cubic-bottom}.head{position:absolute;z-index:3;width:48px;height:53px;left:14px;top:0;border-radius:50% 50% 48% 48%;background:#c98962}.hair{position:absolute;z-index:4;width:50px;height:22px;left:13px;top:-2px;border-radius:30px 30px 10px 10px;background:#302e2b}.ear{position:absolute;z-index:2;width:10px;height:14px;border-radius:50%;background:#bc7c58;top:25px}.ear.l{left:9px}.ear.r{right:9px}.body{position:absolute;width:55px;height:68px;left:11px;top:48px;background:#f1dfbc;border-radius:16px 16px 8px 8px;border-top:10px solid #fffaf0}.kurta{position:absolute;z-index:2;width:58px;height:70px;left:10px;top:46px;border-radius:12px 12px 7px 7px;background:#537866}.kurta:after{content:"";position:absolute;left:28px;top:8px;bottom:8px;border-left:2px solid #b4caaf}.legs{position:absolute;width:13px;height:46px;top:108px;background:#4d5d69}.legs.l{left:22px}.legs.r{right:22px}.feet{position:absolute;width:20px;height:9px;border-radius:10px 10px 3px 3px;background:#4b4038;bottom:-1px}.legs.l .feet{left:-6px}.legs.r .feet{right:-6px}
+    .ground{position:absolute;left:-5%;right:-5%;bottom:-10%;height:43%;background:#e7dba9;clip-path:ellipse(65% 42% at 50% 55%)}
+    .bush{position:absolute;bottom:17%;width:70px;height:42px;border-radius:50% 50% 35% 35%;background:#4e7954}.bush.one{left:8%}.bush.two{right:7%}.bush:before{content:"";position:absolute;width:36px;height:36px;border-radius:50%;background:#62845d;left:-18px;top:8px}
+    .action-pop{position:absolute;z-index:8;left:50%;bottom:28px;transform:translateX(-50%);background:#fffaf0;border-radius:14px;padding:11px 14px;box-shadow:0 10px 30px rgba(37,51,42,.18);display:flex;gap:9px;align-items:center;opacity:0;pointer-events:none;transition:.25s}.action-pop.show{opacity:1;bottom:38px}.action-pop strong{font-size:13px}.action-pop span{font-size:18px}
+    .panel{background:var(--paper);border-left:1px solid rgba(38,51,46,.08);padding:18px 18px 14px;overflow:auto;position:relative;z-index:6}
+    .profile{display:flex;gap:11px;align-items:center;padding:4px 2px 17px;border-bottom:1px solid var(--line)}.avatar{width:48px;height:48px;border-radius:50%;background:#f2ca87;display:grid;place-items:center;font-size:24px}.profile-info{flex:1}.profile-info strong{display:block;font-family:Georgia,serif;font-size:18px}.profile-info span{font-size:11px;color:#7b867e}.cash{text-align:right}.cash strong{display:block;color:#39734e;font-size:15px}.cash span{font-size:10px;color:#879087}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:15px 0}.stat{background:#f4eddd;border:1px solid var(--line);border-radius:12px;padding:9px 7px}.stat-head{display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:#667269}.bar{height:5px;background:#ddd7c7;border-radius:9px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;transition:.4s}.bar.energy i{background:#62a67a}.bar.hunger i{background:#d99e49}.bar.mood i{background:#729dc1}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin:3px 0 9px}.section-title strong{font-family:Georgia,serif;font-size:17px}.section-title span{font-size:10px;color:#89928b}
+    .plan{display:flex;flex-direction:column;gap:7px}.plan-item{height:58px;border:1px solid var(--line);border-radius:13px;display:flex;align-items:center;padding:8px 9px;background:#fffdf7;cursor:pointer;transition:.2s}.plan-item:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(52,68,58,.07)}.plan-item.done{opacity:.58}.plan-item.done .plan-icon:after{content:"✓";position:absolute}.plan-icon{width:40px;height:40px;border-radius:11px;background:#e4ead8;display:grid;place-items:center;font-size:19px;margin-right:9px;position:relative}.plan-item:nth-child(2) .plan-icon{background:#f4dec7}.plan-item:nth-child(3) .plan-icon{background:#d9e6e3}.plan-copy{flex:1}.plan-copy strong{display:block;font-size:12px}.plan-copy span{font-size:10px;color:#858d86}.reward{font-size:11px;font-weight:800;color:#5e805f}
+    .goal{margin-top:13px;border-radius:13px;background:#edf0df;padding:10px 11px}.goal-top{display:flex;justify-content:space-between;font-size:11px}.goal-top strong{font-size:12px}.goal-track{height:7px;background:#d0d7c2;border-radius:8px;margin-top:8px;overflow:hidden}.goal-track i{display:block;height:100%;width:40%;border-radius:8px;background:#66845e;transition:.4s}
+    .toast{position:absolute;z-index:20;top:86px;left:50%;transform:translate(-50%,-20px);background:#26332e;color:#fff;border-radius:12px;padding:10px 14px;font-size:12px;opacity:0;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .end-screen{position:absolute;z-index:30;inset:0;background:rgba(38,51,46,.72);display:none;place-items:center;backdrop-filter:blur(8px)}.end-screen.show{display:grid}.summary{width:min(390px,calc(100% - 30px));background:var(--paper);border-radius:24px;padding:24px;text-align:center;box-shadow:0 24px 60px rgba(20,35,27,.25)}.summary .big{font-size:54px}.summary h2{font-family:Georgia,serif;margin:8px 0 4px}.summary p{color:#748078;font-size:13px}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.summary-grid div{background:#f1ecdF;border-radius:12px;padding:10px 5px}.summary-grid strong{display:block}.summary-grid span{font-size:10px;color:#7f8982}.summary button{width:100%;border:0;border-radius:12px;background:#3f684f;color:#fff;padding:13px;font-weight:800;cursor:pointer}
+    @media(max-width:900px){.game{grid-template-columns:56px minmax(0,1fr) 280px}.house{transform:translateX(-50%) scale(.86);transform-origin:bottom}.character{left:calc(50% - 220px)!important}.panel{padding:14px 12px}.topbar{padding:14px 18px}}
+    @media(max-width:680px){body{overflow:auto}.game{height:100dvh;grid-template-columns:1fr;grid-template-rows:minmax(360px,58dvh) 42dvh}.rail{position:absolute;z-index:40;left:50%;bottom:calc(42dvh - 50px);transform:translateX(-50%);width:190px;height:54px;border-radius:18px;flex-direction:row;padding:5px 8px;box-shadow:0 8px 24px rgba(38,51,46,.22)}.brand{display:none}.nav{flex-direction:row;justify-content:center;gap:3px}.nav button{width:42px;height:42px}.rail-bottom{display:none}.main{grid-row:1}.panel{grid-row:2;border-left:0;border-top:1px solid var(--line);padding:10px 12px}.profile{padding:2px 2px 7px}.profile .avatar{width:38px;height:38px}.stats{padding:7px 0}.stat{padding:6px 7px}.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.plan-item{height:58px;padding:6px}.plan-icon{width:34px;height:34px;margin-right:5px}.plan-copy strong{font-size:10px}.plan-copy span{display:none}.reward{display:none}.goal{margin-top:7px;padding:7px 9px}.section-title{margin:1px 0 5px}.topbar{height:64px;padding:10px 12px}.title strong{font-size:19px}.clock-card{padding:7px 9px}.sun{width:58px;height:58px;top:78px}.cloud{top:94px}.house{bottom:16%;transform:translateX(-50%) scale(.7)}.character{left:calc(50% - 150px)!important;bottom:12%;transform:scale(.78);transform-origin:bottom}.hills{bottom:27%}.action-pop{bottom:15px}.action-pop.show{bottom:20px}}
+  </style>
+</head>
+<body>
+<div class="game">
+  <aside class="rail">
+    <div class="brand">अ</div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" title="Home">⌂</button><button title="Map">⌖</button><button title="Goals">☆</button><button title="Family">♙</button>
+    </nav>
+    <div class="rail-bottom"><button title="Settings">⚙</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div class="title"><small>Saturday · Week 1</small><strong>Aarav's Morning</strong></div>
+      <div class="clock-card"><div class="weather">☀️</div><div class="time"><strong id="clock">7:30 AM</strong><span>Day 1 · Jaipur</span></div></div>
+    </header>
+    <section class="scene" id="scene">
+      <div class="sun"></div><div class="cloud"></div><div class="hills"><div class="hill back"></div><div class="hill mid"></div><div class="hill front"></div></div>
+      <div class="ground"></div><div class="bush one"></div><div class="bush two"></div>
+      <div class="house"><div class="house-shadow"></div><div class="roof"></div><div class="wall"><div class="window left"></div><div class="window right"></div><div class="door"></div></div><div class="plant"><div class="leaf2 a"></div><div class="leaf2 b"></div><div class="pot"></div></div></div>
+      <div class="character" id="character"><div class="hair"></div><div class="head"><div class="ear l"></div><div class="ear r"></div></div><div class="body"></div><div class="kurta"></div><div class="legs l"><div class="feet"></div></div><div class="legs r"><div class="feet"></div></div></div>
+      <div class="action-pop" id="actionPop"><span id="actionIcon">☕</span><strong id="actionText">Morning chai</strong></div>
+      <div class="toast" id="toast">Action complete</div>
+    </section>
+  </main>
+  <aside class="panel">
+    <div class="profile"><div class="avatar">🧑🏽</div><div class="profile-info"><strong>Aarav Sharma</strong><span>Student · 18 yrs</span></div><div class="cash"><strong id="cash">₹450</strong><span>POCKET MONEY</span></div></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-head"><span>⚡ Energy</span><b id="energyNum">72</b></div><div class="bar energy"><i id="energyBar" style="width:72%"></i></div></div>
+      <div class="stat"><div class="stat-head"><span>🍽️ Hunger</span><b id="hungerNum">61</b></div><div class="bar hunger"><i id="hungerBar" style="width:61%"></i></div></div>
+      <div class="stat"><div class="stat-head"><span>☀️ Mood</span><b id="moodNum">68</b></div><div class="bar mood"><i id="moodBar" style="width:68%"></i></div></div>
+    </div>
+    <div class="section-title"><strong>Today's Plan</strong><span id="progress">1 / 4 done</span></div>
+    <div class="plan">
+      <button class="plan-item" data-action="breakfast" data-icon="☕" data-text="Making morning chai"><div class="plan-icon">🍵</div><div class="plan-copy"><strong>Have breakfast</strong><span>Kitchen · 20 min</span></div><div class="reward">+15</div></button>
+      <button class="plan-item" data-action="study" data-icon="📚" data-text="Opening the study books"><div class="plan-icon">📖</div><div class="plan-copy"><strong>Study for exams</strong><span>Desk · 45 min</span></div><div class="reward">+20</div></button>
+      <button class="plan-item" data-action="market" data-icon="🛍️" data-text="Heading to the bazaar"><div class="plan-icon">🛒</div><div class="plan-copy"><strong>Help in bazaar</strong><span>Market · 1 hr</span></div><div class="reward">₹80</div></button>
+      <button class="plan-item" data-action="family" data-icon="🏠" data-text="Calling the family together"><div class="plan-icon">🪔</div><div class="plan-copy"><strong>Family time</strong><span>Home · Evening</span></div><div class="reward">+20</div></button>
+    </div>
+    <div class="goal"><div class="goal-top"><strong>Weekly: Be prepared</strong><span id="goalText">2 / 5</span></div><div class="goal-track"><i id="goalBar"></i></div></div>
+  </aside>
+</div>
+<div class="end-screen" id="endScreen"><div class="summary"><div class="big">🌅</div><h2>Day complete, Aarav!</h2><p>You made small choices and a steady life.</p><div class="summary-grid"><div><strong id="sumMood">88</strong><span>Mood</span></div><div><strong id="sumCash">₹530</strong><span>Savings</span></div><div><strong id="sumDone">4/4</strong><span>Tasks</span></div></div><button id="again">Start another day</button></div></div>
+<script>
+const state={cash:450,energy:72,hunger:61,mood:68,done:1,study:false,goal:2,min:450};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function update(){
+  $('#cash').textContent='₹'+state.cash; $('#energyNum').textContent=Math.round(state.energy); $('#hungerNum').textContent=Math.round(state.hunger); $('#moodNum').textContent=Math.round(state.mood);
+  $('#energyBar').style.width=state.energy+'%';$('#hungerBar').style.width=state.hunger+'%';$('#moodBar').style.width=state.mood+'%';
+  $('#progress').textContent=state.done+' / 4 done'; $('#goalText').textContent=state.goal+' / 5'; $('#goalBar').style.width=(state.goal/5*100)+'%';
+  let h=Math.floor(state.min/60),m=state.min%60,ap=h>=12?'PM':'AM';h=h%12||12;$('#clock').textContent=h+':'+String(m).padStart(2,'0')+' '+ap;
+}
+function toast(text){const t=$('#toast');t.textContent=text;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),1400)}
+$$('.plan-item').forEach((btn,i)=>btn.addEventListener('click',()=>{
+  if(btn.classList.contains('done')){toast('You have already finished this');return}
+  const action=btn.dataset.action; const pop=$('#actionPop');$('#actionIcon').textContent=btn.dataset.icon;$('#actionText').textContent=btn.dataset.text;pop.classList.add('show');
+  $('#character').style.left=(i%2?'calc(50% - 100px)':'calc(50% - 300px)');
+  setTimeout(()=>{pop.classList.remove('show')},1000);
+  btn.classList.add('done');state.done++;state.goal=Math.min(5,state.goal+1);state.energy=Math.max(10,state.energy-8);state.hunger=Math.max(10,state.hunger+(action==='breakfast'?12:-5));state.mood=Math.min(100,state.mood+(action==='family'?14:action==='study'?11:6));
+  if(action==='market')state.cash+=80;if(action==='breakfast')state.cash-=20;state.min+=i===2?60:i===3?45:30;
+  toast(action==='market'?'+ ₹80 pocket money':'Small step, good progress');update();
+  if(state.done>=4)setTimeout(()=>{ $('#sumMood').textContent=Math.round(state.mood);$('#sumCash').textContent='₹'+state.cash;$('#sumDone').textContent='4/4';$('#endScreen').classList.add('show')},900);
+}));
+$('#again').addEventListener('click',()=>{location.reload()});
+update();
+</script>
+</body>
+</html>
